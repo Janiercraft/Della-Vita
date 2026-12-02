@@ -1,3 +1,4 @@
+import { useCalendarDate } from '../../shared/hooks/useCalendarDate';
 import React, { useState } from 'react';
 import { useAuth } from '../../core/auth/useAuth';
 import { usePrograms } from './hooks/usePrograms';
@@ -62,7 +63,7 @@ export function ProgramsView() {
   const inProgressCount = enrollments.filter(e => e.status === 'en_proceso').length;
   const finalizedCount = enrollments.filter(e => e.status === 'finalizado').length;
   const pendingCount = enrollments.filter(e => e.status === 'inscrito').length;
-  const now = new Date();
+  const now = useCalendarDate();
   const enrollmentsThisMonth = enrollments.filter((e) => {
     if (!e.createdAt) return false;
     const d = new Date(e.createdAt);

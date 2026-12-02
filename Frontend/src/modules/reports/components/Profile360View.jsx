@@ -1,3 +1,4 @@
+import { useCalendarDate } from '../../../shared/hooks/useCalendarDate';
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Modal } from '../../../shared/components/Modal';
 import { Button } from '../../../shared/components/Button';
@@ -31,6 +32,7 @@ export function Profile360View({
   beneficiariesList = [],
   onSelectBeneficiary
 }) {
+  const emissionDate = useCalendarDate();
   const [searchQuery, setSearchQuery] = useState('');
   const [printOpen, setPrintOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -265,7 +267,7 @@ export function Profile360View({
                 </div>
                 <div style={{ textAlign: 'right', fontSize: '8pt', color: '#4B5563' }}>
                   <div><strong>Territorio:</strong> Apartadó • Turbo • Necoclí</div>
-                  <div><strong>Emisión:</strong> {new Date().toLocaleDateString('es-CO')}</div>
+                  <div><strong>Emisión:</strong> {emissionDate.toLocaleDateString('es-CO')}</div>
                 </div>
               </div>
             </div>

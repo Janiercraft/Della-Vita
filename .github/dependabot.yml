@@ -5,11 +5,22 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    groups:
+      react-family:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
   - package-ecosystem: maven
     directory: /Backend
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    groups:
+      jwt-family:
+        patterns:
+          - "io.jsonwebtoken:*"
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -20,3 +31,7 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 2
+    # Review Maven image updates manually: the tag couples Maven and JDK.
+    # Retain automated checks for other Docker images.
+    ignore:
+      - dependency-name: "maven"
