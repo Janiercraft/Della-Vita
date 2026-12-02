@@ -21,13 +21,13 @@ function ProgramEnrollModalContent({
   programsCatalog = []
 }) {
   const [beneficiariesList, setBeneficiariesList] = useState([]);
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState(() => ({
     beneficiaryId: preselectedBeneficiaryId || '',
     programId: programsCatalog[0]?.id || '',
     enrollmentDate: new Date().toISOString().split('T')[0],
     status: 'inscrito',
     notes: ''
-  });
+  }));
   const duplicate = formData.beneficiaryId ? checkDuplicateEnrollment(formData.beneficiaryId, formData.programId, existingEnrollments) : null;
   const duplicateWarning = duplicate?.isEnrolled ? duplicate.message : '';
   useEffect(() => {

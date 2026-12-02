@@ -1,3 +1,4 @@
+import { useCalendarDate } from '../../shared/hooks/useCalendarDate';
 import React from 'react';
 import { useBeneficiaries } from './hooks/useBeneficiaries';
 import { BeneficiarySearch } from './components/BeneficiarySearch';
@@ -56,7 +57,7 @@ export function BeneficiariesView({ directOpenBeneficiaryId, onClearDirectOpen }
   const totalFamilyMembers = beneficiaries.reduce((acc, b) => acc + (b.familyMembers?.length || 0), 0);
   const familiesWithMembersCount = beneficiaries.filter(b => (b.familyMembers?.length || 0) > 0).length;
   const validationPercentage = totalBeneficiaries > 0 ? Math.round((totalWithDocs / totalBeneficiaries) * 100) : 0;
-  const now = new Date();
+  const now = useCalendarDate();
   const createdThisMonth = beneficiaries.filter((b) => {
     if (!b.registeredAt) return false;
     const d = new Date(b.registeredAt);
