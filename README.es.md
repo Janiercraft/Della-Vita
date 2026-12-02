@@ -4,11 +4,11 @@
 
 [English](README.md) · [Arquitectura](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Calidad](docs/QUALITY.md) · [Seguridad](SECURITY.md)
 
-![Java](https://img.shields.io/badge/Java-25-ED8B00) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.0.10-6DB33F) ![React](https://img.shields.io/badge/React-19-61DAFB) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17.12-4169E1) ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED) [![Quality gates](https://github.com/Janiercraft/Della-Vita/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/Janiercraft/Della-Vita/actions/workflows/quality.yml)
+[![Release v1.0.1](https://img.shields.io/badge/release-v1.0.1-0d9488)](https://github.com/Janiercraft/Della-Vita/releases/tag/v1.0.1) ![Java](https://img.shields.io/badge/Java-25-ED8B00) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2.0-6DB33F) ![React](https://img.shields.io/badge/React-19.3.1-61DAFB) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17.12-4169E1) ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED) [![Quality gates](https://github.com/Janiercraft/Della-Vita/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/Janiercraft/Della-Vita/actions/workflows/quality.yml)
 
-**Estado:** candidato de publicación; versión estable y CI público pendientes de verificación. Mantenimiento independiente. No es un servicio institucional oficial.
+**Estado:** versión estable de portafolio [v1.0.1](https://github.com/Janiercraft/Della-Vita/releases/tag/v1.0.1), publicada el 2 de diciembre de 2026. [CI de la versión](https://github.com/Janiercraft/Della-Vita/actions/runs/46903773165): cuatro controles aprobados y 12 propuestas de actualización resueltas. Demostración independiente, no un servicio institucional oficial.
 
-![Inicio de sesión en demostración](docs/screenshots/login-desktop.png)
+![Panel administrativo Della Vita v1.0.1 — demostración sintética](docs/screenshots/v1.0.1/beneficiaries.jpg)
 
 ## Problema y propuesta
 
@@ -31,17 +31,31 @@ La interfaz es responsive y adapta la navegación a los permisos; el backend apl
 
 ## Capturas
 
-Capturas reales de una demostración sintética aislada anterior de este código, no de un servicio público desplegado.
+Capturas reales del navegador de la demostración local **v1.0.1**, tomadas el 2 de diciembre de 2026 con registros ficticios de beneficiarios. La interfaz URABÁ-PAÍS corresponde a un caso de estudio independiente, no a un servicio institucional oficial. Las cifras son de demostración, no resultados humanitarios reales.
 
-| Indicadores e importación | Ficha consolidada |
+| Inicio de sesión | Beneficiarios y familias |
 |---|---|
-| ![Indicadores](docs/screenshots/reports.png) | ![Ficha sintética](docs/screenshots/profile.png) |
+| ![Pantalla de autenticación](docs/screenshots/v1.0.1/login.jpg) | ![Registro de beneficiarios ficticios](docs/screenshots/v1.0.1/beneficiaries.jpg) |
 
-| Portal de beneficiario | Vista móvil |
+| Ficha consolidada 360° | Programas y participación |
 |---|---|
-| ![Catálogo de programas](docs/screenshots/portal.png) | ![Portal móvil](docs/screenshots/mobile.png) |
+| ![Ficha de un beneficiario ficticio](docs/screenshots/v1.0.1/profile.jpg) | ![Gestión de programas](docs/screenshots/v1.0.1/programs.jpg) |
 
-[Inicio de sesión móvil](docs/screenshots/login-mobile.png). No existe por ahora un enlace verificado a una demostración pública o video público.
+| Atención humanitaria y seguimiento | Eventos y actividades |
+|---|---|
+| ![Panel de atenciones y seguimiento](docs/screenshots/v1.0.1/follow-up.jpg) | ![Administración de eventos](docs/screenshots/v1.0.1/events.jpg) |
+
+| Indicadores e importación CSV/Excel | Interfaz del asistente de IA optativo |
+|---|---|
+| ![Indicadores agregados e importación de datos](docs/screenshots/v1.0.1/reports-import.jpg) | ![Interfaz del asistente; no demuestra una respuesta real del proveedor](docs/screenshots/v1.0.1/assistant.jpg) |
+
+| Usuarios, roles y accesos | Diseño adaptable a móviles |
+|---|---|
+| ![Administración de usuarios y roles](docs/screenshots/v1.0.1/roles.jpg) | <img src="docs/screenshots/v1.0.1/mobile.jpg" alt="Panel de beneficiarios en móvil" width="235"> |
+
+Demostraciones sintéticas anteriores: [portal del beneficiario](docs/screenshots/portal.png) · [portal móvil](docs/screenshots/mobile.png) · [inicio de sesión móvil](docs/screenshots/login-mobile.png) · [reportes originales](docs/screenshots/reports.png) · [ficha original](docs/screenshots/profile.png) · [inicio de sesión original](docs/screenshots/login-desktop.png).
+
+No existe por ahora una demostración pública en vivo ni un video público verificado.
 
 ## Arquitectura y tecnologías
 
@@ -59,20 +73,20 @@ flowchart LR
   S -->|Contexto autorizado optativo| G[Gemini]
 ~~~
 
-Java 25 y Spring Boot permiten servicios tipados y lógica transaccional. React 19 permite vistas modulares; PostgreSQL 17.12 aporta integridad relacional y transacciones. Flyway versiona el esquema. El monorepo facilita la revisión conjunta y permite despliegues independientes.
+Java 25 y Spring Boot permiten servicios tipados y lógica transaccional. React 19.3.1 permite vistas modulares; PostgreSQL 17.12 aporta integridad relacional y transacciones. Flyway versiona el esquema. El monorepo facilita la revisión conjunta y permite despliegues independientes.
 
 | Capa | Tecnología |
 |---|---|
-| Frontend | React 19, Vite 8, Lucide React, PWA |
-| Backend | Java 25, Spring Boot 4.0.10, Spring MVC, Spring Security, JPA |
+| Frontend | React 19.3.1, Vite 8, Lucide React, PWA |
+| Backend | Java 25, Spring Boot 4.2.0, Spring MVC, Spring Security, JPA |
 | Base de datos | PostgreSQL 17.12, Flyway V1–V16 |
 | Importación | Apache POI, Commons CSV |
 | Calidad | JUnit, Mockito, JaCoCo, SpotBugs, Node test runner, Oxlint, Playwright, axe, GitHub Actions |
-| Infraestructura | Docker, Docker Compose, Maven y API Gemini optativa |
+| Infraestructura | Docker, Docker Compose, Maven 3.10.0 (compilación Docker) y API Gemini optativa |
 
 ## Instalación
 
-Clona el repositorio publico:
+Clona el repositorio público:
 
 ~~~powershell
 git clone https://github.com/Janiercraft/Della-Vita.git
@@ -85,13 +99,13 @@ Desde la raíz (PowerShell; en POSIX utiliza cp en lugar de Copy-Item):
 
 ~~~powershell
 cd Backend
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ~~~
 
 Edita .env: establece DB_PASSWORD, ADMIN_PASSWORD y un JWT_SECRET aleatorio de al menos 32 bytes. Define ADMIN_USER, deja GEMINI_API_KEY vacío, mantén desactivado el contexto individual de IA y revisa CORS_ORIGINS. Nunca subas credenciales ni reutilices una base de producción.
 
 ~~~powershell
-docker compose -p della-vita-demo -f compose.yml -f compose.demo.yml up -d --build
+docker compose -p della-vita-demo -f compose.yml -f compose.demo.yml up -d --build --wait
 curl.exe http://localhost:8080/actuator/health
 ~~~
 
@@ -101,7 +115,7 @@ En una segunda terminal, desde la raíz:
 
 ~~~powershell
 cd Frontend
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 npm ci --ignore-scripts
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ~~~

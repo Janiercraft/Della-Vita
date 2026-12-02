@@ -1,11 +1,11 @@
 # Frontend · Della Vita
 
-React 19, Vite 8, responsive views and PWA assets. Modules correspond to business workflows; shared API and authentication code resides in core/ and layout/components in shared/.
+React 19.3.1, Vite 8, responsive views and PWA assets. Modules correspond to business workflows; shared API and authentication code resides in core/ and layout/components in shared/.
 
 Prerequisites: Node.js 24, npm and the locally running backend. From this directory:
 
 ~~~powershell
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 npm ci --ignore-scripts
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ~~~

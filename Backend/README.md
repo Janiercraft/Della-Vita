@@ -1,6 +1,6 @@
 # Backend · Della Vita
 
-Java 25 / Spring Boot 4.0.10 / PostgreSQL 17.12. The API implements authentication, role and territory authorization, beneficiary records, import reconciliation, events, reporting, auditing and optional Gemini consultation.
+Java 25 / Spring Boot 4.2.0 / PostgreSQL 17.12. The API implements authentication, role and territory authorization, beneficiary records, import reconciliation, events, reporting, auditing and optional Gemini consultation.
 
 From this directory copy .env.example to .env, set independent local secrets and start:
 
