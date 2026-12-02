@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run ProyectoApplication",
+      "request": "launch",
+      "mainClass": "com.proyecto.ProyectoApplication",
+      "projectName": "gestion-beneficiarios",
+      "preLaunchTask": "Preparar PostgreSQL local",
+      "env": {
+        "SPRING_PROFILES_ACTIVE": "local"
+      },
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}

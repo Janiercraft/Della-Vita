@@ -1,0 +1,132 @@
+name: Quality gates
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  repository-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Verify local credential scripts
+        shell: pwsh
+        run: ./Backend/qa/credenciales-locales.test.ps1
+      - name: Scan publishable tree for secrets
+        run: |
+          mkdir -p "$RUNNER_TEMP/della-vita-source"
+          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/della-vita-source"
+          docker run --rm -v "$RUNNER_TEMP/della-vita-source:/source:ro" ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f dir /source --redact=100 --no-banner
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Frontend
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Frontend/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: node --experimental-test-coverage --test
+      - run: npm run lint -- --deny-warnings
+      - run: npm run build
+      - name: Install isolated browser
+        run: npx playwright install --with-deps chromium
+      - name: Verify visual assets and login accessibility
+        run: node qa/publication-browser.mjs
+      - run: npm audit --audit-level=high
+      - run: npm audit --omit=dev --audit-level=high
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Backend
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Start isolated PostgreSQL
+        run: docker compose -p della-vita-ci -f compose.pruebas.yml up -d --build --wait postgres-pruebas
+      - name: Backend regression and JaCoCo
+        run: |
+          docker compose -p della-vita-ci -f compose.pruebas.yml build pruebas
+          docker compose -p della-vita-ci -f compose.pruebas.yml run --name della-vita-ci-results --no-deps pruebas mvn -B verify com.github.spotbugs:spotbugs-maven-plugin:4.9.8.2:spotbugs -Dspotbugs.effort=Max -Dspotbugs.threshold=Low
+      - name: Collect evidence
+        if: always()
+        run: |
+          mkdir -p qa-results
+          docker cp della-vita-ci-results:/proyecto/target/surefire-reports qa-results/ || true
+          docker cp della-vita-ci-results:/proyecto/target/site/jacoco qa-results/ || true
+          docker cp della-vita-ci-results:/proyecto/target/spotbugsXml.xml qa-results/ || true
+      - name: Gate all static findings (zero allowed)
+        run: python3 qa/verify-spotbugs.py qa-results/spotbugsXml.xml
+      - name: Gate risk-based coverage
+        run: python3 qa/verify-coverage.py qa-results/jacoco/jacoco.csv
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: backend-quality
+          path: Backend/qa-results
+          if-no-files-found: error
+      - name: Stop isolated services
+        if: always()
+        run: docker compose -p della-vita-ci -f compose.pruebas.yml down
+  authenticated-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Frontend
+    env:
+      PORTFOLIO_QA: 'true'
+      PORTFOLIO_EVIDENCE: qa-results
+      VITE_API_URL: http://127.0.0.1:18080/api/v1
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Frontend/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - name: Start isolated QA
+        working-directory: Backend
+        run: |
+          docker compose -p della-vita-ci-browser -f compose.pruebas.yml -f compose.browser.yml up -d --build --wait postgres-pruebas browser-api
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:18080/actuator/health >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Build frontend
+        run: npm run build
+      - name: Authenticated accessibility and full-stack flows
+        run: |
+          npm exec -- vite preview --host 127.0.0.1 --port 15173 --strictPort > preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:15173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:15173/ >/dev/null
+          node qa/keyboard-navigation.mjs
+          node qa/quality-accessibility.mjs
+          node qa/portfolio-browser.mjs
+          node qa/hackathon-browser.mjs
+          node qa/security-boundaries.mjs
+          node qa/portfolio-dast.mjs
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: authenticated-browser-quality
+          path: Frontend/qa-results
+          if-no-files-found: warn
+      - name: Stop isolated QA
+        if: always()
+        working-directory: Backend
+        run: docker compose -p della-vita-ci-browser -f compose.pruebas.yml -f compose.browser.yml down

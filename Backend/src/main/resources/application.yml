@@ -1,0 +1,68 @@
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: gestion-beneficiarios
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  http:
+    converters:
+      preferred-json-mapper: jackson2
+  jackson2:
+    deserialization:
+      fail-on-unknown-properties: true
+
+application:
+  api:
+    path: /api/v1
+  importacion:
+    max-filas: 10000
+  ia:
+    datos-individuales-autorizados: ${IA_DATOS_INDIVIDUALES_AUTORIZADOS:false}
+    reintentos-gemini: ${IA_REINTENTOS_GEMINI:0}
+    espera-reintento-ms: ${IA_ESPERA_REINTENTO_MS:700}
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    modelo: ${GEMINI_MODEL:gemini-3.6-flash}
+    url: ${GEMINI_URL:https://generativelanguage.googleapis.com}
+    timeout-conexion-ms: ${GEMINI_CONNECT_TIMEOUT_MS:5000}
+    timeout-lectura-ms: ${GEMINI_READ_TIMEOUT_MS:15000}
+
+logging:
+  pattern:
+    level: '%5p [solicitud:%X{solicitudId}]'
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+
+springdoc:
+  api-docs:
+    enabled: ${API_DOCS_ENABLED:false}
+  swagger-ui:
+    enabled: ${SWAGGER_UI_ENABLED:false}

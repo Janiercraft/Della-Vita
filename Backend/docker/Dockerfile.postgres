@@ -1,0 +1,17 @@
+FROM postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 AS hardening
+RUN set -eu; \
+    test "$(grep -c 'exec gosu postgres ' /usr/local/bin/docker-entrypoint.sh)" = 1; \
+    sed -i 's/exec gosu postgres /exec setpriv --reuid=postgres --regid=postgres --init-groups -- /' /usr/local/bin/docker-entrypoint.sh; \
+    ! grep -q gosu /usr/local/bin/docker-entrypoint.sh; \
+    rm /usr/local/bin/gosu; \
+    test "$(setpriv --reuid=postgres --regid=postgres --init-groups -- id -u)" = "$(id -u postgres)"
+
+FROM scratch
+COPY --from=hardening / /
+LABEL org.opencontainers.image.base.name="docker.io/library/postgres:17.12" org.opencontainers.image.base.digest="sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+ENV PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/17/bin" LANG=en_US.utf8 PG_MAJOR=17 PG_VERSION=17.12-1.pgdg13+1 PGDATA=/var/lib/postgresql/data
+VOLUME ["/var/lib/postgresql/data"]
+EXPOSE 5432
+STOPSIGNAL SIGINT
+ENTRYPOINT ["docker-entrypoint.sh"]
+CMD ["postgres"]

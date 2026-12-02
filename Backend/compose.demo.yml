@@ -1,0 +1,11 @@
+services:
+  postgres:
+    container_name: ${DELLA_DB_CONTAINER:-della-vita-demo-postgres}
+  backend:
+    container_name: ${DELLA_API_CONTAINER:-della-vita-demo-backend}
+volumes:
+  datos_postgres:
+    name: ${DELLA_DB_VOLUME:-della_vita_demo_postgres}
+networks:
+  uraba_backend_net:
+    name: ${DELLA_NETWORK:-della_vita_demo_net}
