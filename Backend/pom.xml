@@ -3,7 +3,7 @@
   <parent><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-parent</artifactId><version>4.0.10</version><relativePath/></parent>
   <groupId>com.proyecto</groupId><artifactId>gestion-beneficiarios</artifactId><version>1.0.0</version>
   <name>Gestion de beneficiarios</name>
-  <properties><argLine></argLine><java.version>25</java.version><jjwt.version>0.13.0</jjwt.version><jackson-2-bom.version>2.21.9</jackson-2-bom.version><postgresql.version>42.7.15</postgresql.version><lombok.version>1.18.42</lombok.version><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
+  <properties><argLine></argLine><java.version>25</java.version><jjwt.version>0.13.0</jjwt.version><jackson-2-bom.version>2.21.9</jackson-2-bom.version><postgresql.version>42.7.15</postgresql.version><lombok.version>1.18.48</lombok.version><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
   <dependencies><dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-flyway</artifactId></dependency><dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-jackson2</artifactId></dependency><dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webmvc-test</artifactId><scope>test</scope></dependency><dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-security-test</artifactId><scope>test</scope></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webmvc</artifactId></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-data-jpa</artifactId></dependency>
